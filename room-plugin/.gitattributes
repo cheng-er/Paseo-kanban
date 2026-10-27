@@ -1,0 +1,5 @@
+# O10: the plugin is a text tree. Check text files out as LF on every machine so role templates,
+# prompts and character counts are identical; the only binary assets are the generated PNG icons
+# and captured screenshots.
+* text=auto eol=lf
+*.png binary

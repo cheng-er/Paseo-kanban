@@ -1,0 +1,49 @@
+{
+  "version": 3,
+  "timezone": "Asia/Shanghai",
+  "guards": {
+    "discussion_turn_minutes": 10,
+    "sheet_turn_minutes": 60,
+    "implement_turn_minutes": 120,
+    "verify_turn_minutes": 60,
+    "ask_limit": 30,
+    "rework_limit": 2,
+    "token_budget": 600000
+  },
+  "context": {
+    "scrub": true,
+    "window_chars": 20000,
+    "message_chars": 2000,
+    "quote_chars": 8000,
+    "package_chars": 48000,
+    "summary_chars": 6000,
+    "pinned_chars": 3000,
+    "files_chars": 200,
+    "catchup_chars": 40000
+  },
+  "recordDirTemplate": "{data}\\records\\{date}-{short}",
+  "conclusionExportDirTemplate": "{project}\\输出\\讨论室\\{date}-{short}",
+  "rebuildMaxChars": 60000,
+  "worker": {
+    "tickMs": 2000,
+    "waitSliceMs": 20000,
+    "lockPollMs": 5000
+  },
+  "ui": {
+    "roomPollMs": 2000,
+    "listPollMs": 10000,
+    "sidebarPollMs": 60000,
+    "displayChars": 4000
+  },
+  "projectDocs": {
+    "mode": "paths",
+    "inlineChars": 8000
+  },
+  "debug": {
+    "rpcDelayMs": 0,
+    "injectSendError": null,
+    "pauseAfterSendMs": 0,
+    "recorderFault": null,
+    "conclusionExportFault": null
+  }
+}

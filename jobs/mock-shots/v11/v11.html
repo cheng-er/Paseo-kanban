@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>任务台 v11 · 对话阶段</title>
+<style>
+:root{--bg:#ffffff;--fg:#1f1f1f;--fg2:#3d3d3d;--muted:#6b6b6b;--faint:#9a9a9a;--border:#e6e6e6;--border2:#d4d4d4;--surface:#f6f6f6;
+--accent:#1f7a4d;--ok:#2e8b57;--info:#2f6fd6;--warn:#b26a00;--lav:#7a5bc7}
+.dark{--bg:#181818;--fg:#ececec;--fg2:#d0d0d0;--muted:#a0a0a0;--faint:#767676;--border:#2c2c2c;--border2:#3a3a3a;--surface:#202020;
+--accent:#3fa874;--ok:#4cb37a;--info:#6c9ef0;--warn:#e0a03a;--lav:#a48ce6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 "Microsoft YaHei UI","Segoe UI",sans-serif}
+.page{padding:14px 16px 28px}
+.hdr{display:flex;align-items:center;gap:10px;padding:2px 0 12px;border-bottom:1px solid var(--border);margin-bottom:12px;color:var(--muted);font-size:13px}
+.hdr b{color:var(--fg);font-size:15px}.sp{flex:1}
+.btn{font:inherit;font-size:12px;border-radius:7px;padding:3px 10px;border:1px solid var(--border2);background:var(--bg);color:var(--fg)}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}.dark .btn.p{color:#0f1f16}
+.sub{font-size:12px;color:var(--faint);margin:-4px 0 12px}
+.tl{position:relative;margin-left:4px}
+.tl:before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:var(--border)}
+.st{position:relative;display:flex;gap:12px;padding:8px 0}
+.num{flex:none;width:24px;height:24px;border-radius:12px;background:var(--bg);border:2px solid var(--border2);font-size:11px;color:var(--muted);display:flex;align-items:center;justify-content:center;z-index:1;font-variant-numeric:tabular-nums}
+.st.done .num{border-color:color-mix(in srgb,var(--ok) 70%,var(--bg));color:var(--ok)}
+.st.now .num{border-color:var(--warn);background:var(--warn);color:#fff}
+.st.pause .num{border-style:dashed}
+.body{flex:1;min-width:0}
+.name{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.name .t{flex:1;min-width:0}
+.what{font-size:13px;color:var(--fg2);margin-top:2px}
+.meta{font-size:12px;color:var(--faint);margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{font-size:12px;padding:0 8px;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;font-weight:400}
+.chip i{width:6px;height:6px;border-radius:3px;background:currentColor}
+.c-warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 13%,transparent)}
+.c-info{color:var(--info);background:color-mix(in srgb,var(--info) 11%,transparent)}
+.c-mute{color:var(--muted);background:var(--surface)}
+.tag{font-size:11px;padding:0 6px;border-radius:4px;border:1px solid color-mix(in srgb,var(--ok) 45%,var(--border));color:var(--ok)}
+.chev{color:var(--faint);font-weight:400}
+.open{border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:13px}
+.open h4{font-size:12px;color:var(--muted);font-weight:400;margin:8px 0 4px}.open h4:first-child{margin-top:0}
+.open ol{margin:0;padding-left:18px}.open li{margin:2px 0}
+.disp{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--border)}
+.disp:first-of-type{border-top:0}
+.tile{width:18px;height:18px;border-radius:5px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.p-codex{background:color-mix(in srgb,var(--fg) 10%,var(--bg));color:var(--fg)}
+.p-claude{background:color-mix(in srgb,#c96442 16%,var(--bg));color:#b4532f}.dark .p-claude{color:#e89b7f}
+.disp .t{flex:1;min-width:0}.disp small{color:var(--faint)}
+.bad{color:var(--warn)}.good{color:var(--ok)}
+.jump{color:var(--info);font-size:12px}
+.wait{display:flex;align-items:center;gap:8px;margin-top:6px;padding:6px 8px;border-radius:8px;background:color-mix(in srgb,var(--warn) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--warn) 30%,var(--border));font-size:13px}
+.wait .t{flex:1}
+.label{position:fixed;right:10px;bottom:8px;font-size:11px;color:var(--faint)}
+</style></head><body>
+<div id="root"></div>
+<script>
+const q=new URLSearchParams(location.search),S=q.get('s')||'list';
+if(q.get('theme')==='dark')document.documentElement.classList.add('dark');
+if(q.get('w'))document.getElementById('root').style.cssText='width:'+q.get('w')+'px;border-right:1px dashed var(--border2);min-height:100vh';
+const chip=(c,t)=>`<span class="chip c-${c}"><i></i>${t}</span>`;
+const stages=[
+ {n:12,k:'now',name:'想办法让任务台更自动',what:'调研了别家做法和我们的真实用法；定下方向：把对话按阶段排成一条线，名字说人话',meta:['10-26','2 小时','派活 2'],chip:['warn','等你看设计稿']},
+ {n:11,k:'pause',name:'第二轮性能优化',what:'先不做，用几天 0.19.0 再定',meta:['10-24'],chip:['mute','先放着']},
+ {n:10,k:'done',name:'减少插件对 Paseo 的请求',what:'请求从每分钟约 200 次降到 25 次；验收挑出 4 个问题，修了两轮才通过',meta:['10-24','6 小时','派活 7'],tag:'0.19.0',open:true},
+ {n:9,k:'done',name:'调研怎么提速任务台',what:'看了 10 个同类工具，审了自己的代码，列出可优化的地方',meta:['10-23 夜','派活 4']},
+ {n:8,k:'done',name:'修好任务台卡死',what:'插件每次刷新都在重算档位，把 Paseo 挤爆了；顺手修了切回窗口时的重复刷新',meta:['10-23 夜','1 小时'],tag:'0.18.2'},
+ {n:7,k:'done',name:'修好看门狗查错地址',what:'Paseo 换了监听地址，看门狗还在查旧的，一直误报',meta:['10-23 夜']},
+ {n:6,k:'done',name:'修好一个房间写不进卡片',what:'对话没载入导致；读一次再重载插件就好了',meta:['10-23']},
+ {n:5,k:'done',name:'上线配色和档位新设置',what:'两部分合在一起发布，验收通过',meta:['10-23'],tag:'0.18.0'},
+ {n:4,k:'done',name:'把档位挪进设置页',what:'所有房间共用一张档位表；对话里可以临时指定模型；验收挑出问题修了两轮',meta:['10-23','派活 3']},
+ {n:3,k:'done',name:'给任务台加颜色',what:'第一版色块太重你不喜欢，改成小胶囊和细进度条',meta:['10-23','派活 1']},
+ {n:2,k:'done',name:'放开插件的版本限制',what:'Paseo 自动升级后插件停了；改成支持以后所有版本',meta:['10-23','10 分钟']},
+ {n:1,k:'done',name:'清理 agentweb 遗留',what:'健康检查进程泄漏占满内存；停掉并按你的要求移除了三个旧项目',meta:['10-23']},
+];
+function stage(s,expand){
+ const open=(expand&&s.open)?`<div class="open">
+  <h4>做了什么</h4><ol>
+   <li>两路调研、两路代码审查，定下先做第一包</li>
+   <li>Sol 实施：共享会话列表、加缓存、去掉无用的刷新</li>
+   <li>Opus 验收不通过：卡片上的分钟数会停住、取最新会拿到旧名单</li>
+   <li>修了两轮，复验通过，部署 0.19.0</li></ol>
+  <h4>结果</h4><div>测试环境 188 → 12 次/分；日常约 200 → 25 次/分 · 备份 0.18.2 可回退</div>
+  <h4>派活</h4>
+  <div class="disp"><span class="tile p-codex">C</span><span class="t">Sol 实施 · 3 轮</span><small><span class="bad">需修改</span> → <span class="bad">需修改</span> → <span class="good">通过</span></small></div>
+  <div class="disp"><span class="tile p-claude">C</span><span class="t">Opus 验收 · 3 次</span><small class="good">最终通过</small></div>
+  <div class="disp"><span class="tile p-codex">C</span><span class="t">调研 · Sol 2、Opus 2</span><small>完成</small></div>
+  <div style="margin-top:8px;display:flex;gap:12px"><span class="jump">跳到对话</span><span class="jump">看报告</span></div></div>`:'';
+ const wait=s.k==='now'?`<div class="wait"><span class="tile p-codex">C</span><span class="t">Sol 实施中 · 第 2 轮 · 在跑 12 分</span></div><div class="wait"><span class="tile p-claude">C</span><span class="t">Opus 验收想运行 npm test</span><button class="btn p">批准</button><button class="btn">看看</button></div>`:'';
+ return `<div class="st ${s.k}"><div class="num">${s.n}</div><div class="body">
+ <div class="name"><span class="t">${s.name}</span>${s.chip?chip(...s.chip):''}${s.tag?`<span class="tag">${s.tag}</span>`:''}<span class="chev">${expand&&s.open?'⌄':'›'}</span></div>
+ <div class="what">${s.what}</div>
+ <div class="meta">${s.meta.map(m=>`<span>${m}</span>`).join('')}</div>${wait}${open}</div></div>`;
+}
+const head=`<div class="hdr"><b>本对话 · 做过的事</b><span class="sp"></span><button class="btn">整理</button><span>⋯</span></div>
+<div class="sub">12 个阶段 · 后台整理于 2 分钟前 · 名字可以直接改</div>`;
+const list=`<div class="page">${head}<div class="tl">${stages.map(s=>stage(s,false)).join('')}</div></div>`;
+const expanded=`<div class="page">${head}<div class="tl">${stages.slice(0,5).map(s=>stage(s,true)).join('')}</div></div>`;
+document.getElementById('root').innerHTML=({list,expanded}[S])+`<div class="label">v11 · ${S} · ${q.get('theme')||'light'}</div>`;
+</script></body></html>

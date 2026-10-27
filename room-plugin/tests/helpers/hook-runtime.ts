@@ -1,0 +1,9 @@
+import * as taskColors from '../../client/task-colors.ts';
+import fs from 'node:fs';import vm from 'node:vm';import {createRequire} from 'node:module';
+import {URL} from 'node:url';
+export function hookRuntime(){const state:any[]=[],effects:any[]=[],queue:(()=>void)[]=[];let cursor=0;
+ const react={createContext:(value:any)=>({value}),useContext:(ctx:any)=>ctx.value,useState(initial:any){const i=cursor++;if(!(i in state))state[i]=typeof initial==='function'?initial():initial;return [state[i],(next:any)=>{state[i]=typeof next==='function'?next(state[i]):next;}];},useRef(initial:any){const i=cursor++;return state[i]??=( {current:initial} );},useCallback(fn:any,_deps:any[]){cursor++;return fn;},useEffect(fn:()=>any,deps:any[]=[]){const i=cursor++,previous=effects[i];if(!previous||deps.length!==previous.deps.length||deps.some((v,j)=>v!==previous.deps[j]))queue.push(()=>{previous?.cleanup?.();effects[i]={deps,cleanup:fn()};});}};
+ return {react,render<T>(fn:()=>T){cursor=0;const out=fn();queue.splice(0).forEach(fn=>fn());return out;},dispose(){for(const effect of effects)effect?.cleanup?.();}};
+}
+export function clientModule(relative:string,imports:Record<string,unknown>){const url=new URL('../../'+relative,import.meta.url),ts=createRequire(import.meta.url)('typescript'),exports:any={};vm.runInNewContext(ts.transpileModule(fs.readFileSync(url,'utf8'),{fileName:relative,compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText,{exports,console,setTimeout,clearTimeout,setInterval,clearInterval,Date,Error,structuredClone,require:(id:string)=>{if(id==='./task-colors.ts')return taskColors;if(!(id in imports))throw Error('Unprovided boundary '+id);return imports[id];}});return exports;}
+export async function flushHooks(){for(let i=0;i<30;i++)await Promise.resolve();}

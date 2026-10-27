@@ -1,0 +1,14 @@
+import {useRef,useState} from 'react';import {Text,View} from 'react-native';
+import {useRpc} from './rpc.ts';import {retryDerivedRpc} from '../shared/contracts.ts';
+import type {ControllerView} from '../shared/core/controller-view.ts';import {RESTART_WARNING} from '../shared/core/controller-silence.ts';import {Button,Sheet,usePalette} from './ui.tsx';
+function DerivedWarnings({view}:{view:ControllerView}){
+ const p=usePalette(),retry=useRpc(retryDerivedRpc),[pending,setPending]=useState(false),[error,setError]=useState<string|null>(null),busy=useRef(false);
+ const run=async()=>{if(busy.current)return;busy.current=true;setPending(true);setError(null);try{const result=await retry({roomId:view.roomId});if(!result.ok)setError(result.error??'派生文件重试失败');}catch(error){setError(error instanceof Error?error.message:String(error));}finally{busy.current=false;setPending(false);}};
+ return <View>{view.health.derived?.map(w=><View key={w.part} style={{padding:8,gap:4}} testID={'derived-warning-'+w.part}><View style={{flexDirection:'row',alignItems:'center',gap:8}}><Text style={[p.small,{flex:1,color:p.t.faint}]}>{`${w.part} 没写成：${w.reason}。账本不受影响，下次写入时会自动重试。`}</Text><Button business={false} label="现在重试" size="sm" kind="ghost" disabled={pending} onPress={run}/></View>{error?<Text style={[p.small,{color:p.t.faint}]} testID={'derived-retry-error-'+w.part}>{error}</Text>:null}</View>)}</View>;
+}
+export function ControllerBanner({view,disabled,onRestart,onBind}:{view:ControllerView;disabled:boolean;onRestart():Promise<boolean>;onBind():void}){const p=usePalette(),[confirm,setConfirm]=useState(false),banner=view.controllerBanner;
+ // The confirm sheet stays mounted when the banner clears so a recovered
+ // controller does not silently drop an open dialog.
+ const sheet=<Sheet nativeModal open={confirm} title="重启总控" onClose={()=>setConfirm(false)}><View style={{gap:12}}>{banner?<Text style={p.body}>{RESTART_WARNING}；会连带取消 {view.controller.pendingCount} 个待批准请求。</Text>:<Text style={p.body}>总控已恢复，可以关掉这个框。</Text>}<Button label="确认重启总控" kind="danger" disabled={disabled||view.paused||!banner} onPress={()=>void onRestart().then(ok=>{if(ok)setConfirm(false);})}/></View></Sheet>;
+ if(!banner)return <><DerivedWarnings view={view}/>{sheet}</>;
+ return <><DerivedWarnings view={view}/><View testID="controller-silence-banner" style={{padding:12,gap:8,borderRadius:8,borderWidth:1,borderColor:p.t.dark?'#71551e':'#efd08a',backgroundColor:p.t.dark?'#312614':'#fff8e6'}}><Text style={[p.strong,{color:p.t.warn}]}>{banner.text}</Text><Text style={[p.small,{color:p.t.warn}]}>{banner.fact.reason==='offline'?'总控会话已离线。':banner.fact.reason==='error'?'总控会话出错。':''}{RESTART_WARNING}</Text><View style={[p.row,{flexWrap:'wrap'}]}><Button label="重启总控" size="sm" disabled={disabled||view.paused} hint={view.paused?'房间已暂停':undefined} onPress={()=>setConfirm(true)}/><Button label="换总控" size="sm" disabled={disabled} onPress={onBind}/></View>{sheet}</View></>;}

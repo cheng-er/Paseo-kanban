@@ -1,0 +1,3 @@
+# Preserve document snapshots exactly; the plugin keeps its original LF policy.
+* -text
+*.png binary

@@ -1,0 +1,1758 @@
+{
+ "W1-01": {
+  "act": [
+   "none"
+  ],
+  "type": [],
+  "kind": null,
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-02": {
+  "act": [
+   "none"
+  ],
+  "type": [],
+  "kind": null,
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-03": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   1
+  ],
+  "kind": "coding",
+  "tier": "标准",
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-04": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   1,
+   2
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-03"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-05": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   4
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-03"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-06": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   5
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-03"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-07": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   1,
+   2
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-03"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-08": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   1
+  ],
+  "kind": "调研",
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-09": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   3,
+   8
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-08"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-10": {
+  "act": [
+   "new",
+   "cont"
+  ],
+  "type": [
+   1
+  ],
+  "kind": "coding",
+  "tier": "复杂",
+  "stage": [
+   "W1-10",
+   "W1-08"
+  ],
+  "pool": false,
+  "amb": true
+ },
+ "W1-11": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   1,
+   2
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-10",
+   "W1-08"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-12": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   1,
+   2
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-10",
+   "W1-08"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-13": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   7,
+   6
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-10",
+   "W1-08"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-14": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   1
+  ],
+  "kind": [
+   "办事",
+   "coding"
+  ],
+  "tier": [
+   "小改",
+   "标准"
+  ],
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-15": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   1
+  ],
+  "kind": "coding",
+  "tier": "标准",
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-16": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   1
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-15"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-17": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   7
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-15"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-18": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   1
+  ],
+  "kind": "coding",
+  "tier": "复杂",
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-19": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   2
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-18"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-20": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   1,
+   4
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-18"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-21": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   7
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-18"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-22": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   1
+  ],
+  "kind": [
+   "办事",
+   "coding"
+  ],
+  "tier": "复杂",
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-23": {
+  "act": [
+   "cont",
+   "new"
+  ],
+  "type": [
+   2,
+   1
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-22"
+  ],
+  "pool": false,
+  "amb": true
+ },
+ "W1-24": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   2,
+   1
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-22",
+   "W1-23"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-25": {
+  "act": [
+   "cont",
+   "none"
+  ],
+  "type": [
+   1,
+   4
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": true
+ },
+ "W1-26": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   1
+  ],
+  "kind": "coding",
+  "tier": "标准",
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-27": {
+  "act": [
+   "cont",
+   "none"
+  ],
+  "type": [
+   1,
+   2
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-26"
+  ],
+  "pool": false,
+  "amb": true
+ },
+ "W1-28": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   1,
+   4
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-26"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-29": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   7
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-26"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-30": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   1
+  ],
+  "kind": "coding",
+  "tier": "复杂",
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-31": {
+  "act": [
+   "new",
+   "cont"
+  ],
+  "type": [
+   1,
+   2
+  ],
+  "kind": "coding",
+  "tier": "标准",
+  "stage": [
+   "W1-31",
+   "W1-30"
+  ],
+  "pool": false,
+  "amb": true
+ },
+ "W1-32": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   1,
+   4
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-30",
+   "W1-31"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-33": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   1
+  ],
+  "kind": "coding",
+  "tier": "小改",
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-34": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   6,
+   7,
+   3
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-33"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-35": {
+  "act": [
+   "none",
+   "cont"
+  ],
+  "type": [
+   2
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-31",
+   "W1-30"
+  ],
+  "pool": false,
+  "amb": true
+ },
+ "W1-36": {
+  "act": [
+   "none"
+  ],
+  "type": [],
+  "kind": null,
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-37": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   2
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-31",
+   "W1-30"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-38": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   1,
+   4
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-31",
+   "W1-30"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-39": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   5
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-30"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-40": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   7
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-30",
+   "W1-31"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-41": {
+  "act": [
+   "new",
+   "none"
+  ],
+  "type": [
+   1
+  ],
+  "kind": [
+   "调研",
+   "办事",
+   "coding"
+  ],
+  "tier": "标准",
+  "stage": [],
+  "pool": false,
+  "amb": true
+ },
+ "W1-42": {
+  "act": [
+   "new",
+   "cont"
+  ],
+  "type": [
+   1
+  ],
+  "kind": [
+   "办事",
+   "coding"
+  ],
+  "tier": [
+   "小改",
+   "标准"
+  ],
+  "stage": [
+   "W1-42",
+   "W1-41"
+  ],
+  "pool": false,
+  "amb": true
+ },
+ "W1-43": {
+  "act": [
+   "new",
+   "cont"
+  ],
+  "type": [
+   1,
+   2
+  ],
+  "kind": "coding",
+  "tier": "标准",
+  "stage": [
+   "W1-43",
+   "W1-41",
+   "W1-42"
+  ],
+  "pool": false,
+  "amb": true
+ },
+ "W1-44": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   2,
+   5
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-43",
+   "W1-41",
+   "W1-42"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-45": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   7
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-43",
+   "W1-41",
+   "W1-42"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-46": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   1
+  ],
+  "kind": [
+   "调研",
+   "coding"
+  ],
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-47": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   4
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-46"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-48": {
+  "act": [
+   "none"
+  ],
+  "type": [],
+  "kind": null,
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-49": {
+  "act": [
+   "new",
+   "cont"
+  ],
+  "type": [
+   1,
+   4
+  ],
+  "kind": "coding",
+  "tier": "复杂",
+  "stage": [
+   "W1-49",
+   "W1-46"
+  ],
+  "pool": false,
+  "amb": true
+ },
+ "W1-50": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   5
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-49",
+   "W1-46"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-51": {
+  "act": [
+   "cont",
+   "none"
+  ],
+  "type": [
+   1
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-49",
+   "W1-46"
+  ],
+  "pool": false,
+  "amb": true
+ },
+ "W1-52": {
+  "act": [
+   "none",
+   "cont"
+  ],
+  "type": [
+   1
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-49",
+   "W1-46"
+  ],
+  "pool": false,
+  "amb": true
+ },
+ "W1-53": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   7
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-49",
+   "W1-46"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-54": {
+  "act": [
+   "cont",
+   "new"
+  ],
+  "type": [
+   8,
+   1
+  ],
+  "kind": "coding",
+  "tier": null,
+  "stage": [
+   "W1-49",
+   "W1-46",
+   "W1-54"
+  ],
+  "pool": false,
+  "amb": true
+ },
+ "W1-55": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   1
+  ],
+  "kind": [
+   "讨论",
+   "调研",
+   "coding"
+  ],
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-56": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   1,
+   2,
+   4
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-57": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   2
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-58": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   2
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-59": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   1
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-60": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   2
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-61": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   2
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-62": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   2
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-63": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   2
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-64": {
+  "act": [
+   "new",
+   "cont"
+  ],
+  "type": [
+   1,
+   2
+  ],
+  "kind": [
+   "讨论",
+   "调研"
+  ],
+  "tier": null,
+  "stage": [
+   "W1-64",
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": true
+ },
+ "W1-65": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   2
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-64",
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-66": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   2
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-64",
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-67": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   2
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-64",
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-68": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   1,
+   4
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-64",
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-69": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   5,
+   3
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-64",
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-70": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   4
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-64",
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-71": {
+  "act": [
+   "none"
+  ],
+  "type": [],
+  "kind": null,
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-72": {
+  "act": [
+   "none"
+  ],
+  "type": [],
+  "kind": null,
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-73": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   1
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-64",
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-74": {
+  "act": [
+   "cont",
+   "none"
+  ],
+  "type": [
+   2
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-64",
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": true
+ },
+ "W1-75": {
+  "act": [
+   "none"
+  ],
+  "type": [],
+  "kind": null,
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-76": {
+  "act": [
+   "none"
+  ],
+  "type": [],
+  "kind": null,
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-77": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   1,
+   3
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-64",
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-78": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   1
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-64",
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-79": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   2
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-64",
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-80": {
+  "act": [
+   "none"
+  ],
+  "type": [],
+  "kind": null,
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W1-81": {
+  "act": [
+   "cont",
+   "new"
+  ],
+  "type": [
+   1
+  ],
+  "kind": "coding",
+  "tier": "标准",
+  "stage": [
+   "W1-64",
+   "W1-55",
+   "W1-81"
+  ],
+  "pool": false,
+  "amb": true
+ },
+ "W1-82": {
+  "act": [
+   "new",
+   "cont"
+  ],
+  "type": [
+   1,
+   8,
+   3
+  ],
+  "kind": [
+   "讨论"
+  ],
+  "tier": null,
+  "stage": [
+   "W1-82",
+   "W1-64",
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": true
+ },
+ "W1-83": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   1
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W1-82",
+   "W1-64",
+   "W1-55"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W1-84": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   1
+  ],
+  "kind": [
+   "coding",
+   "调研",
+   "办事"
+  ],
+  "tier": [
+   "标准",
+   "复杂"
+  ],
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W2-01": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   1
+  ],
+  "kind": "coding",
+  "tier": "复杂",
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "W2-02": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   4
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W2-01"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W2-03": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   5
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W2-01"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W2-04": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   7,
+   3
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W2-01"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W2-05": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   6
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "W2-01"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "W2-06": {
+  "act": [
+   "none"
+  ],
+  "type": [],
+  "kind": null,
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "D1-01": {
+  "act": [
+   "none"
+  ],
+  "type": [],
+  "kind": null,
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "D1-02": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   3
+  ],
+  "kind": "办事",
+  "tier": null,
+  "stage": [],
+  "pool": true,
+  "amb": false
+ },
+ "D2-01": {
+  "act": [
+   "new",
+   "none"
+  ],
+  "type": [
+   1
+  ],
+  "kind": [
+   "办事",
+   "调研"
+  ],
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": true
+ },
+ "D2-02": {
+  "act": [
+   "cont",
+   "new"
+  ],
+  "type": [
+   3
+  ],
+  "kind": [
+   "问答",
+   "调研"
+  ],
+  "tier": null,
+  "stage": [
+   "D2-01",
+   "D2-02"
+  ],
+  "pool": true,
+  "amb": true
+ },
+ "D3-01": {
+  "act": [
+   "none"
+  ],
+  "type": [],
+  "kind": null,
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "D3-02": {
+  "act": [
+   "new",
+   "none"
+  ],
+  "type": [
+   3
+  ],
+  "kind": [
+   "调研",
+   "讨论",
+   "问答"
+  ],
+  "tier": null,
+  "stage": [],
+  "pool": true,
+  "amb": true
+ },
+ "D4-01": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   1
+  ],
+  "kind": "办事",
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "D4-02": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   3
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "D4-01"
+  ],
+  "pool": [
+   true,
+   false
+  ],
+  "amb": false
+ },
+ "D5-01": {
+  "act": [
+   "new",
+   "none"
+  ],
+  "type": [
+   1
+  ],
+  "kind": [
+   "调研",
+   "问答"
+  ],
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": true
+ },
+ "D5-02": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   1,
+   4
+  ],
+  "kind": "coding",
+  "tier": "复杂",
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "D5-03": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   6,
+   7
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "D5-02"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "D6-01": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   1
+  ],
+  "kind": "讨论",
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "D6-02": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   5,
+   3
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "D6-01"
+  ],
+  "pool": false,
+  "amb": false
+ },
+ "D6-03": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   1,
+   8
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "D6-01"
+  ],
+  "pool": true,
+  "amb": false
+ },
+ "D6-04": {
+  "act": [
+   "new",
+   "cont"
+  ],
+  "type": [
+   5,
+   6
+  ],
+  "kind": "coding",
+  "tier": "复杂",
+  "stage": [
+   "D6-04",
+   "D6-01"
+  ],
+  "pool": false,
+  "amb": true
+ },
+ "D7-01": {
+  "act": [
+   "none"
+  ],
+  "type": [],
+  "kind": null,
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "D8-01": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   1
+  ],
+  "kind": [
+   "调研",
+   "讨论"
+  ],
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "D8-02": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   3
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "D8-01"
+  ],
+  "pool": true,
+  "amb": false
+ },
+ "D9-01": {
+  "act": [
+   "none"
+  ],
+  "type": [],
+  "kind": null,
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "D10-01": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   1
+  ],
+  "kind": "办事",
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "D10-02": {
+  "act": [
+   "cont"
+  ],
+  "type": [
+   3
+  ],
+  "kind": null,
+  "tier": null,
+  "stage": [
+   "D10-01"
+  ],
+  "pool": true,
+  "amb": false
+ },
+ "D11-01": {
+  "act": [
+   "none"
+  ],
+  "type": [],
+  "kind": null,
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "D12-01": {
+  "act": [
+   "none"
+  ],
+  "type": [],
+  "kind": null,
+  "tier": null,
+  "stage": [],
+  "pool": false,
+  "amb": false
+ },
+ "D12-02": {
+  "act": [
+   "new"
+  ],
+  "type": [
+   1,
+   3
+  ],
+  "kind": "问答",
+  "tier": null,
+  "stage": [],
+  "pool": true,
+  "amb": false
+ }
+}

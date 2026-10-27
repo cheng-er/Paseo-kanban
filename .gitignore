@@ -1,0 +1,13 @@
+**/node_modules/
+**/.env
+**/.env.*
+!**/.env.example
+**/__pycache__/
+*.pyc
+room-plugin/proc/
+room-plugin/tests/ui/out/
+room-plugin/tests/live/out/
+room-plugin/tests/ui/harness.stdout.txt
+room-plugin/probe/out/
+release/
+dist/

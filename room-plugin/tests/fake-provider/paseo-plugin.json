@@ -1,0 +1,5 @@
+{
+  "id": "room-fake-provider",
+  "description": "7019 隔离宿主专用，不调用模型的任务台测试提供方",
+  "requirements": { "paseo": "0.12.x" }
+}

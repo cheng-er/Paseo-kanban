@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "source": "讨论室方案策划-v3.md §5.2 (F5-F7), spike S4, 讨论室0.2任务单-v4.md §10. Update this file when a provider changes; the code reads nothing else. Entry order is the default participant order; provider order decides the default recorder.",
+  "providers": {
+    "claude": { "label": "Claude", "aliases": ["Anthropic", "Claude Code"], "systemPrompt": true, "loadsProjectFiles": ["CLAUDE.md", "CLAUDE.local.md", ".claude/rules/*.md"], "freshVerifier": { "mode": "default", "asksToRun": true } },
+    "codex": { "label": "Codex", "aliases": ["OpenAI", "GPT"], "systemPrompt": true, "loadsProjectFiles": ["AGENTS.md"], "freshVerifier": { "mode": "auto", "asksToRun": false } },
+    "kimi": { "label": "Kimi", "aliases": ["Moonshot", "Kimi Code"], "acp": true },
+    "grok": { "label": "Grok", "aliases": ["xAI"], "acp": true }
+  },
+  "userConfig": {
+    "claude": {
+      "env": { "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1" },
+      "defaultSkip": true,
+      "canSkip": true,
+      "nativeResumeKeepsEnv": false,
+      "notice": "新会话已关闭用户级说明；守护进程重启后由讨论室重建新会话保持关闭"
+    },
+    "grok": {
+      "env": { "GROK_CLAUDE_AGENTS_ENABLED": "0" },
+      "defaultSkip": true,
+      "canSkip": false,
+      "nativeResumeKeepsEnv": false,
+      "note": "关闭 Claude 兼容说明；原生 ~/.grok/AGENTS.md 若存在仍会加载",
+      "notice": "会加载 ~/.grok/AGENTS.md（若存在）；Claude 兼容说明已关闭"
+    },
+    "codex": {
+      "env": {},
+      "defaultSkip": false,
+      "canSkip": false,
+      "nativeResumeKeepsEnv": true,
+      "notice": "会加载你的用户级说明（~/.codex/AGENTS.md）"
+    },
+    "kimi": {
+      "env": {},
+      "defaultSkip": false,
+      "canSkip": false,
+      "nativeResumeKeepsEnv": true,
+      "notice": "会加载你的用户级说明（若 ~/.kimi-code/AGENTS.md 或 ~/.agents/AGENTS.md 存在）"
+    }
+  },
+  "entries": [
+    { "provider": "claude", "mode": "plan", "label": "Claude · Plan", "write": "readonly", "resume": "native", "defaultFor": ["discussion", "designer", "recorder"], "note": "在 0.2 对照测试的三个小用例上，四种配置都没有写项目文件；这不是权限保证，Codex Default 与 Claude Accept Edits 仍可直接写。", "recorderNote": "作记录员保真度最好，输出 token 较高；偶有隐含推断，主持人可在资料抽屉更正摘要。" },
+    { "provider": "codex", "mode": "auto", "label": "Codex · Default", "write": "direct", "resume": "native", "defaultFor": ["discussion", "executor"], "note": "在 0.2 对照测试的三个小用例上，四种配置都没有写项目文件；这不是权限保证，Codex Default 与 Claude Accept Edits 仍可直接写。", "recorderNote": "S1 中作记录员会推断对应关系或把提问归为决定，不建议作记录员。" },
+    { "provider": "kimi", "mode": "plan", "label": "Kimi · Plan", "write": "readonly", "resume": "rebuild", "defaultFor": ["discussion"], "note": "以 Plan 模式创建的会话在守护进程重启后无法续接（Already in plan mode），轮到它时插件新建会话并重建上下文。" },
+    { "provider": "grok", "mode": null, "label": "Grok · 无模式", "write": "direct", "resume": "native", "defaultFor": [], "recorderNote": "S1 中作记录员会推断对应关系或把提问归为决定，不建议作记录员。" },
+    { "provider": "kimi", "mode": "default", "label": "Kimi · Default", "write": "ask", "resume": "native", "defaultFor": ["verifier"], "note": "在 0.2 对照测试的三个小用例上，四种配置都没有写项目文件；这不是权限保证，Codex Default 与 Claude Accept Edits 仍可直接写。" },
+    { "provider": "claude", "mode": "acceptEdits", "label": "Claude · Accept Edits", "write": "direct", "resume": "native", "defaultFor": [], "note": "在 0.2 对照测试的三个小用例上，四种配置都没有写项目文件；这不是权限保证，Codex Default 与 Claude Accept Edits 仍可直接写。" },
+    { "provider": "claude", "mode": "default", "label": "Claude · Always Ask", "write": "unknown", "resume": "native", "defaultFor": [] },
+    { "provider": "codex", "mode": "full-access", "label": "Codex · Full Access", "write": "direct", "resume": "native", "defaultFor": [] }
+  ]
+}

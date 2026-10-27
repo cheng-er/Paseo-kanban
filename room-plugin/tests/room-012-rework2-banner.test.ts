@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';import {createRequire} from 'node:module';import {URL} from 'node:url';
+test('T734 disconnect banner stays yellow in both themes even when the host warning token is brown',()=>{
+ const ts=createRequire(import.meta.url)('typescript'),source=fs.readFileSync(new URL('../client/connection-banner.tsx',import.meta.url),'utf8');
+ const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
+ for(const dark of [false,true]){const exports:any={},jsx=(type:any,props:any)=>({type,props}),imports:any={'react/jsx-runtime':{jsx,jsxs:jsx},'react-native':{Text:'Text',View:'View'},'@getpaseo/plugin/client/react-native':{Icon:'Icon'},'./ui.tsx':{Button:'Button',usePalette:()=>({t:{dark,warn:'#795e38'},row:{},small:{}})}};vm.runInNewContext(code,{exports,require:(name:string)=>imports[name]});let retried=false;const tree=exports.ConnectionBanner({onRetry:()=>{retried=true;},testID:'retry'});assert.equal(tree.props.style.backgroundColor,dark?'#312614':'#fff8e6');const row=tree.props.children;assert.equal(row.props.children[0].props.name,'WifiOff');row.props.children[2].props.onPress();assert.ok(retried);}
+});
